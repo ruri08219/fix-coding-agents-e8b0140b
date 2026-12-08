@@ -13,14 +13,18 @@ MAX_CHARS = 199
 
 
 def main():
-    size = len(ENTRY.encode("utf-8"))
+    size = len(ENTRY)
     if not 1 <= size <= MAX_CHARS:
-        raise ValueError("entry must be 1-199 UTF-8 chars, got %d" % size)
+        raise ValueError("entry must be 1-199 characters, got %d" % size)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != ENTRY:
+        raise ValueError("entry.txt content mismatch after write")
     print(path)
 
 
